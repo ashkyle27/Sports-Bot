@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProSports - Premium Athletic Gear</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+        color: #1a1a1a;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Navigation */
+      nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #1a1a1a;
+        letter-spacing: -0.5px;
+      }
+
+      .logo i {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 3rem;
+      }
+
+      .nav-links a {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #ff6b6b;
+      }
+
+      .cart-icon {
+        position: relative;
+        cursor: pointer;
+        color: #1a1a1a;
+        font-size: 1.3rem;
+        transition: color 0.3s;
+      }
+
+      .cart-icon:hover {
+        color: #ff6b6b;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: bold;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+            135deg,
+            rgba(0, 0, 0, 0.4) 0%,
+            rgba(0, 0, 0, 0.2) 100%
+          ),
+          url("https://images.pexels.com/photos/416717/pexels-photo-416717.jpeg?auto=compress&cs=tinysrgb&w=1600")
+            center/cover;
+        color: white;
+        padding: 160px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2.5rem;
+        opacity: 0.95;
+        font-weight: 300;
+      }
+
+      .btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        color: white;
+        padding: 16px 45px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+      }
+
+      /* Products Section */
+      #products {
+        padding: 100px 20px;
+        background: #fafafa;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #1a1a1a;
+        font-weight: 800;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: #999;
+        margin-bottom: 3.5rem;
+        font-size: 1.1rem;
+        font-weight: 300;
+      }
+
+      .filter {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 4rem;
+        flex-wrap: wrap;
+      }
+
+      .filter button {
+        padding: 12px 32px;
+        border: 2px solid #e0e0e0;
+        background: white;
+        color: #666;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        font-size: 0.95rem;
+      }
+
+      .filter button:hover,
+      .filter button.active {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        color: white;
+        border-color: transparent;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2.5rem;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+      }
+
+      .product-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .product-img {
+        width: 100%;
+        height: 280px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        color: white;
+        overflow: hidden;
+      }
+
+      .product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .product-info {
+        padding: 2rem;
+      }
+
+      .product-category {
+        color: #ff6b6b;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.5px;
+      }
+
+      .product-name {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: #1a1a1a;
+      }
+
+      .product-price {
+        font-size: 1.6rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.2rem;
+      }
+
+      .product-specs {
+        display: flex;
+        gap: 0.8rem;
+        font-size: 0.85rem;
+        color: #999;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .add-to-cart {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .add-to-cart:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+      }
+
+      /* Features Section */
+      #features {
+        padding: 100px 20px;
+        background: white;
+      }
+
+      .care-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+      }
+
+      .care-item {
+        text-align: center;
+        padding: 2.5rem;
+        background: white;
+        border-radius: 20px;
+        border: 1px solid #f0f0f0;
+        transition: all 0.3s;
+      }
+
+      .care-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        border-color: #ff6b6b;
+      }
+
+      .care-item i {
+        font-size: 3.5rem;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.5rem;
+      }
+
+      .care-item h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #1a1a1a;
+        font-weight: 700;
+      }
+
+      .care-item p {
+        color: #999;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 30px;
+        max-width: 900px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.1);
+        border: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: #1a1a1a;
+        z-index: 10;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .modal-close:hover {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        color: white;
+      }
+
+      .modal-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 3rem;
+      }
+
+      .modal-body img {
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .modal-info h2 {
+        color: #1a1a1a;
+        margin-bottom: 1rem;
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .modal-info .price {
+        font-size: 2.2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-specs {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin: 2rem 0;
+        padding: 1.5rem;
+        background: #fafafa;
+        border-radius: 15px;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+        color: white;
+        padding: 80px 20px 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 107, 107, 0.5),
+          transparent
+        );
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 4rem;
+        margin-bottom: 4rem;
+      }
+
+      footer h4 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        color: white;
+      }
+
+      footer p {
+        margin-bottom: 1rem;
+        opacity: 0.8;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: #ccc;
+      }
+
+      footer a {
+        color: #ff8e72;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      footer a:hover {
+        color: #ff6b6b;
+      }
+
+      .footer-section h4 {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .footer-contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .footer-contact-item i {
+        color: #ff8e72;
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1.2rem;
+        margin-top: 1.5rem;
+      }
+
+      .social-links a {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: rgba(255, 107, 107, 0.1);
+        border: 1px solid rgba(255, 107, 107, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ff8e72;
+        transition: all 0.3s;
+      }
+
+      .social-links a:hover {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+        border-color: transparent;
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 2rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .copyright {
+        color: #999;
+        font-size: 0.9rem;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .footer-links a {
+        color: #999;
+        font-size: 0.9rem;
+      }
+
+      .footer-links a:hover {
+        color: #ff8e72;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .modal-body {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          gap: 1.5rem;
+        }
+
+        .footer-bottom {
+          grid-template-columns: 1fr;
+          justify-items: center;
+        }
+
+        .footer-links {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="container nav-content">
+        <div class="logo">
+          <i class="fa-solid fa-zap"></i>
+          ProSports
+        </div>
+        <ul class="nav-links">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#features">Why Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="cart-icon" onclick="viewCart()">
+            <i class="fa-solid fa-shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="container">
+        <h1>Elevate Your Performance</h1>
+        <p>Discover premium sports equipment for champions</p>
+        <a href="#products" class="btn">Shop Collection</a>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">
+          Handpicked gear for your athletic journey
+        </p>
+
+        <div class="filter">
+          <button class="active" onclick="filter('all', this)">
+            All Products
+          </button>
+          <button onclick="filter('running', this)">Running</button>
+          <button onclick="filter('gym', this)">Gym</button>
+          <button onclick="filter('outdoor', this)">Outdoor</button>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose ProSports</h2>
+        <p class="section-subtitle">
+          Experience the difference with our premium service
+        </p>
+        <div class="care-grid">
+          <div class="care-item">
+            <i class="fa-solid fa-truck"></i>
+            <h3>Fast Delivery</h3>
+            <p>
+              Free shipping on orders over ₱2,500 within Metro Manila with
+              tracking
+            </p>
+          </div>
+          <div class="care-item">
+            <i class="fa-solid fa-certificate"></i>
+            <h3>100% Authentic</h3>
+            <p>Guaranteed authentic products from trusted global brands</p>
+          </div>
+          <div class="care-item">
+            <i class="fa-solid fa-undo"></i>
+            <h3>Easy Returns</h3>
+            <p>30-day hassle-free return policy for all items</p>
+          </div>
+          <div class="care-item">
+            <i class="fa-solid fa-headset"></i>
+            <h3>Expert Support</h3>
+            <p>Dedicated team to help you find the perfect gear</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-section">
+            <h4>ProSports</h4>
+            <p>
+              Your destination for premium athletic gear and equipment. We're
+              committed to helping athletes of all levels achieve their best
+              performance.
+            </p>
+            <div class="social-links">
+              <a href="#" title="Facebook"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" title="Instagram"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" title="Twitter"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+              <a href="#" title="YouTube"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Store Information</h4>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <p>456 Commonwealth Ave</p>
+                <p>Quezon City, Metro Manila</p>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <p>Mon - Fri: 9 AM - 9 PM</p>
+                <p>Sat - Sun: 10 AM - 8 PM</p>
+              </div>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Get in Touch</h4>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <p><a href="tel:+639175555555">+63 917 555 5555</a></p>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <p>
+                <a href="mailto:support@prosports.ph">support@prosports.ph</a>
+              </p>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-globe"></i>
+              <p><a href="#">www.prosports.ph</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="copyright">
+            © 2024 ProSports. All rights reserved. |
+            <a href="#" style="color: #999">Privacy Policy</a>
+          </div>
+          <div class="footer-links">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Return Policy</a>
+            <a href="#">FAQ</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-body">
+          <div class="product-img" id="modalImg"></div>
+          <div class="modal-info">
+            <h2 id="modalName"></h2>
+            <span class="price" id="modalPrice"></span>
+            <p id="modalDesc"></p>
+            <div class="modal-specs" id="modalSpecs"></div>
+            <button class="btn" onclick="addToCartFromModal()">
+              <i class="fa-solid fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "Pro Running Shoes",
+          price: 4500,
+          category: "running",
+          img: "https://images.pexels.com/photos/1456706/pexels-photo-1456706.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Lightweight running shoes with superior cushioning and support for long-distance runs.",
+          specs: ["Size: 7-12", "Weight: 240g", "Cushioning: Max"],
+        },
+        {
+          id: 2,
+          name: "Premium Yoga Mat",
+          price: 1800,
+          category: "gym",
+          img: "https://images.pexels.com/photos/4498609/pexels-photo-4498609.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Non-slip yoga mat with extra thickness for comfort during floor exercises.",
+          specs: ["Thickness: 6mm", "Material: TPE", "Size: 183x61cm"],
+        },
+        {
+          id: 3,
+          name: "Adjustable Dumbbells",
+          price: 6500,
+          category: "gym",
+          img: "https://images.pexels.com/photos/6922503/pexels-photo-6922503.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Space-saving adjustable dumbbells with quick-change weight system.",
+          specs: ["Range: 5-25kg", "Grip: Ergonomic", "Material: Steel"],
+        },
+        {
+          id: 4,
+          name: "Mountain Bike Helmet",
+          price: 3200,
+          category: "outdoor",
+          img: "https://images.pexels.com/photos/19431274/pexels-photo-19431274.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Durable helmet with enhanced ventilation and adjustable fit system.",
+          specs: ["Size: S/M, M/L", "Weight: 280g", "Ventilation: 20 vents"],
+        },
+        {
+          id: 5,
+          name: "Trail Running Backpack",
+          price: 4000,
+          category: "outdoor",
+          img: "https://images.pexels.com/photos/939729/pexels-photo-939729.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Lightweight backpack designed for trail running with hydration compatibility.",
+          specs: [
+            "Capacity: 10L",
+            "Material: Ripstop Nylon",
+            "Hydration: Compatible",
+          ],
+        },
+        {
+          id: 6,
+          name: "Resistance Bands Set",
+          price: 1200,
+          category: "gym",
+          img: "https://images.pexels.com/photos/6516215/pexels-photo-6516215.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Set of resistance bands for strength training and flexibility exercises.",
+          specs: ["Levels: 5", "Material: Latex", "Includes: Door Anchor"],
+        },
+        {
+          id: 7,
+          name: "Cycling Gloves",
+          price: 900,
+          category: "outdoor",
+          img: "https://images.pexels.com/photos/11715045/pexels-photo-11715045.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Breathable cycling gloves with padded palms for comfort and grip.",
+          specs: ["Size: S-XL", "Material: Mesh", "Padding: Gel"],
+        },
+        {
+          id: 8,
+          name: "Performance Running Socks",
+          price: 600,
+          category: "running",
+          img: "https://images.pexels.com/photos/7879922/pexels-photo-7879922.jpeg?auto=compress&cs=tinysrgb&w=600",
+          desc: "Moisture-wicking running socks with arch support and cushioned soles.",
+          specs: ["Size: M, L", "Material: Nylon Blend", "Cushioning: Medium"],
+        },
+      ];
+      let cart = [];
+      let selectedProduct = null;
+      const productGrid = document.getElementById("productGrid");
+      const cartCount = document.getElementById("cartCount");
+      const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modalImg");
+      const modalName = document.getElementById("modalName");
+      const modalPrice = document.getElementById("modalPrice");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalSpecs = document.getElementById("modalSpecs");
+
+      function displayProducts(filteredProducts) {
+        productGrid.innerHTML = "";
+        filteredProducts.forEach((product) => {
+          const productCard = document.createElement("div");
+          productCard.className = "product-card";
+          productCard.innerHTML = `
+                    <div class="product-img" onclick="openModal(${product.id})">
+                        <img src="${product.img}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${
+                          product.category.charAt(0).toUpperCase() +
+                          product.category.slice(1)
+                        }</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">₱${product.price.toLocaleString()}</div>
+                        <div class="product-specs">
+                            ${product.specs
+                              .map((spec) => `<span>${spec}</span>`)
+                              .join("")}
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${
+                          product.id
+                        })">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+          productGrid.appendChild(productCard);
+        });
+      }
+      displayProducts(products);
+
+      function filter(category, btn) {
+        const filterButtons = document.querySelectorAll(".filter button");
+        filterButtons.forEach((button) => button.classList.remove("active"));
+        btn.classList.add("active");
+        if (category === "all") {
+          displayProducts(products);
+        } else {
+          const filtered = products.filter((p) => p.category === category);
+          displayProducts(filtered);
+        }
+      }
+
+      function openModal(productId) {
+        selectedProduct = products.find((p) => p.id === productId);
+        modalImg.innerHTML = `<img src="${selectedProduct.img}" alt="${selectedProduct.name}">`;
+        modalName.textContent = selectedProduct.name;
+        modalPrice.textContent = `₱${selectedProduct.price.toLocaleString()}`;
+        modalDesc.textContent = selectedProduct.desc;
+        modalSpecs.innerHTML = selectedProduct.specs
+          .map((spec) => `<span>${spec}</span>`)
+          .join("");
+        modal.classList.add("active");
+      }
+
+      function closeModal() {
+        modal.classList.remove("active");
+      }
+
+      function addToCart(productId) {
+        const product = products.find((p) => p.id === productId);
+        cart.push(product);
+        cartCount.textContent = cart.length;
+        alert(`${product.name} has been added to your cart.`);
+      }
+
+      function addToCartFromModal() {
+        if (selectedProduct) {
+          cart.push(selectedProduct);
+          cartCount.textContent = cart.length;
+          alert(`${selectedProduct.name} has been added to your cart.`);
+          closeModal();
+        }
+      }
+
+      function viewCart() {
+        if (cart.length === 0) {
+          alert("Your cart is empty.");
+          return;
+        }
+        let cartDetails = "Your Cart:\n\n";
+        cart.forEach((item, index) => {
+          cartDetails += `${index + 1}. ${
+            item.name
+          } - ₱${item.price.toLocaleString()}\n`;
+        });
+        cartDetails += `\nTotal: ₱${cart
+          .reduce((total, item) => total + item.price, 0)
+          .toLocaleString()}`;
+        alert(cartDetails);
+      }
+    </script>
+  </body>
+</html>
