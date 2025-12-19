@@ -954,5 +954,86 @@
         alert(cartDetails);
       }
     </script>
+    <script type="module">
+      import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js";
+      Chatbot.init({
+        chatflowid: "e121522d-1175-4666-95ca-c0d341ec661e",
+        apiHost: "https://cloud.flowiseai.com",
+        theme: {
+          button: {
+            backgroundColor: "#ff6b6b",
+            right: 20,
+            bottom: 20,
+            size: 60,
+            dragAndDrop: true,
+            iconColor: "white",
+            customIconSrc:
+              "https://cdn-icons-png.flaticon.com/512/724/724715.png",
+          },
+          tooltip: {
+            showTooltip: true,
+            tooltipMessage: "Need gear advice? 👋",
+            tooltipBackgroundColor: "#1a1a1a",
+            tooltipTextColor: "white",
+            tooltipFontSize: 12,
+          },
+          chatWindow: {
+            showTitle: true,
+            title: "ProSports Assistant",
+            // Changed to a Robot/Chatbot image
+            titleAvatarSrc:
+              "https://cdn-icons-png.flaticon.com/512/4712/4712035.png",
+            showAgentMessages: true,
+            welcomeMessage:
+              "Welcome to ProSports! ⚡\nLooking for running shoes, gym gear, or outdoor equipment? Let me help you find the perfect fit.",
+            errorMessage: "Something went wrong. Please try again later.",
+            backgroundColor: "#ffffff",
+            // Reduced dimensions to be less obtrusive
+            height: 550,
+            width: 350,
+            fontSize: 15,
+            starterPrompts: [
+              "Best running shoes?",
+              "Gym equipment",
+              "Track my order",
+            ],
+            starterPromptFontSize: 14,
+            clearChatOnReload: false,
+            botMessage: {
+              backgroundColor: "#f3f4f6",
+              textColor: "#1a1a1a",
+              showAvatar: true,
+              // Changed to a Robot/Chatbot image
+              avatarSrc:
+                "https://cdn-icons-png.flaticon.com/512/4712/4712035.png",
+            },
+            userMessage: {
+              backgroundColor: "#ff6b6b",
+              textColor: "#ffffff",
+              showAvatar: true,
+              avatarSrc:
+                "https://cdn-icons-png.flaticon.com/512/1077/1077114.png",
+            },
+            textInput: {
+              placeholder: "Ask about our products...",
+              backgroundColor: "#ffffff",
+              textColor: "#1a1a1a",
+              sendButtonColor: "#ff6b6b",
+              maxChars: 200,
+              maxCharsWarningMessage: "You exceeded the character limit.",
+              autoFocus: true,
+              sendMessageSound: true,
+              receiveMessageSound: true,
+            },
+            feedback: {
+              color: "#303235",
+            },
+            footer: {
+              showFooter: false,
+            },
+          },
+        },
+      });
+    </script>
   </body>
 </html>
